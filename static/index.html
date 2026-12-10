@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#17172f">
+  <title>Alex AI — Moonlight</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+<div class="stars"></div>
+<div class="app-shell">
+  <aside class="sidebar">
+    <a class="brand" href="#"><span class="moon">☾</span><span><b>Alex AI</b><small>your little universe</small></span></a>
+    <div class="nav-caption">YOUR SPACE</div>
+    <nav>
+      <button class="nav active" data-view="home"><span>⌂</span>Home</button>
+      <button class="nav" data-view="chat"><span>✧</span>Chat with Alex</button>
+      <button class="nav" data-view="companions"><span>♙</span>Companions</button>
+      <button class="nav" data-view="studio"><span>✎</span>Creative Studio</button>
+      <button class="nav" data-view="library"><span>▤</span>Library</button>
+      <button class="nav" data-view="settings"><span>⚙</span>Settings</button>
+    </nav>
+    <div class="sidebar-bottom"><span class="status-dot"></span><span>Local workspace<br><small>Your chats stay on this computer</small></span></div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div class="crumb">Alex AI <span>/</span> <b id="page-name">Home</b></div>
+      <div class="top-actions"><span class="online"><i></i> Ready to talk</span><button class="icon-btn" id="theme-toggle" title="Change theme">☾</button></div>
+    </header>
+
+    <section class="view active" id="home-view">
+      <div class="welcome">
+        <div class="welcome-copy">
+          <div class="eyebrow">A PLACE BETWEEN THE STARS</div>
+          <h1>Welcome back. <em>Let's make something meaningful.</em></h1>
+          <p>Talk, explore ideas, create, or simply spend a little time here.</p>
+          <button class="primary" data-open="chat">Start a conversation <span>↗</span></button>
+        </div>
+        <div class="welcome-art"><img id="home-character" src="/static/assets/alex-male.png" alt="Anime companion illustration"><div class="art-glow"></div><span class="art-moon">☾</span></div>
+      </div>
+      <div class="section-heading"><div><span class="eyebrow">YOUR UNIVERSE</span><h2>Where shall we go?</h2></div><span class="tiny-star">✧</span></div>
+      <div class="feature-grid">
+        <button class="feature" data-open="chat"><span class="feature-icon">✧</span><b>Chat & think</b><small>Ask questions, brainstorm, talk things through.</small></button>
+        <button class="feature" data-open="companions"><span class="feature-icon">♙</span><b>Meet companions</b><small>Choose the character who shares your space.</small></button>
+        <button class="feature" data-open="studio"><span class="feature-icon">✎</span><b>Creative studio</b><small>Give your stories and ideas a starting point.</small></button>
+        <button class="feature" data-open="library"><span class="feature-icon">☷</span><b>Your library</b><small>Return to the conversations that matter.</small></button>
+      </div>
+      <p class="footer-note">A little moonlight, a lot of possibility. ♡</p>
+    </section>
+
+    <section class="view" id="chat-view">
+      <div class="page-intro"><span class="eyebrow">A REAL CONVERSATION</span><h1>Talk to Alex <span>✧</span></h1><p>Choose an AI brain, then ask anything. Alex uses the model you select.</p></div>
+      <div class="chat-layout">
+        <div class="chat-card">
+          <div class="chat-header"><div class="mini-avatar" id="chat-avatar">A</div><div><b>Alex</b><small><i class="status-dot"></i> Your companion</small></div><div class="model-pick"><label for="provider">AI MODEL</label><select id="provider"><option value="openai">OpenAI · GPT</option><option value="gemini">Google · Gemini</option><option value="anthropic">Anthropic · Claude</option></select></div></div>
+          <div class="messages" id="messages"><div class="message assistant"><div class="message-name">Alex <span>✧</span></div><div class="bubble">Hey. I'm here. What are you curious about today? ♡</div></div></div>
+          <div class="typing" id="typing" hidden><span></span><span></span><span></span> Alex is thinking…</div>
+          <form class="composer" id="chat-form"><textarea id="message-input" rows="1" placeholder="Write whatever is on your mind…" required></textarea><button class="send" id="send-button" aria-label="Send message">➤</button></form>
+          <div class="chat-foot"><span id="provider-status">Checking AI connections…</span><span>Enter to send · Shift + Enter for a new line</span></div>
+        </div>
+        <aside class="chat-side">
+          <div class="side-card companion-card"><span class="eyebrow">YOUR COMPANION</span><img id="side-character" src="/static/assets/alex-male.png" alt="Selected companion"><h3 id="companion-name">Alex</h3><p id="companion-description">Thoughtful · Curious · Loyal</p><button class="outline" data-open="companions">Change companion</button></div>
+          <div class="side-card"><span class="eyebrow">A LITTLE REMINDER</span><p class="reminder">You don't need the perfect words. Start anywhere. ♡</p></div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="view" id="companions-view">
+      <div class="page-intro"><span class="eyebrow">CHOOSE YOUR PRESENCE</span><h1>Companions <span>✧</span></h1><p>Choose a visual companion. Their artwork and profile are part of your interface; the intelligence comes from your selected AI provider.</p></div>
+      <div class="companion-grid">
+        <article class="character-card"><img src="/static/assets/alex-male.png" alt="Male anime companion"><div><span class="eyebrow">MALE COMPANION</span><h2>Alex</h2><p>Calm, confident, curious and quietly witty.</p><button class="primary choose-character" data-character="male">Choose Alex</button></div></article>
+        <article class="character-card"><img src="/static/assets/alex-female.png" alt="Female anime companion"><div><span class="eyebrow">FEMALE COMPANION</span><h2>Aria</h2><p>Warm, perceptive, creative and independent.</p><button class="primary choose-character" data-character="female">Choose Aria</button></div></article>
+      </div>
+      <p class="subtle-note">These are illustrated anime companions in this first build. Live 3D models and facial animation are a later feature, not something this version pretends to have.</p>
+    </section>
+
+    <section class="view" id="studio-view">
+      <div class="page-intro"><span class="eyebrow">MAKE SOMETHING YOURS</span><h1>Creative studio <span>✧</span></h1><p>A simple writing desk for ideas, lyrics, character notes and story seeds.</p></div>
+      <div class="studio-card"><label for="idea-type">PROJECT TYPE</label><select id="idea-type"><option>Story idea</option><option>Song lyrics</option><option>Anime character</option><option>Worldbuilding</option></select><label for="idea-prompt">YOUR IDEA</label><textarea id="idea-prompt" rows="5" placeholder="A moonlit city where memories become stars…"></textarea><div class="studio-actions"><button class="primary" id="send-idea">Ask Alex to develop this idea ↗</button><button class="outline" id="clear-idea">Clear</button></div><p class="subtle-note">This sends your idea into the real AI chat using the selected provider.</p></div>
+    </section>
+
+    <section class="view" id="library-view">
+      <div class="page-intro"><span class="eyebrow">YOUR RECENT CONVERSATIONS</span><h1>Library <span>✧</span></h1><p>Your latest messages saved by the local Alex AI server.</p></div>
+      <div class="library-card" id="history-list"><p class="subtle-note">Loading history…</p></div>
+    </section>
+
+    <section class="view" id="settings-view">
+      <div class="page-intro"><span class="eyebrow">MAKE IT FEEL LIKE YOURS</span><h1>Settings <span>✧</span></h1><p>Choose the atmosphere and check your AI connections.</p></div>
+      <div class="settings-grid">
+        <div class="settings-card"><h2>Appearance</h2><p>Choose your preferred atmosphere.</p><div class="theme-options"><button class="theme-choice selected" data-theme="moon"><span class="swatch moon-swatch"></span>Moonlight</button><button class="theme-choice" data-theme="dawn"><span class="swatch dawn-swatch"></span>Soft dawn</button><button class="theme-choice" data-theme="night"><span class="swatch night-swatch"></span>Deep night</button></div></div>
+        <div class="settings-card"><h2>AI connections</h2><p>API keys are stored in the private .env file on your computer.</p><div id="connection-list" class="connection-list">Checking providers…</div><p class="subtle-note">To add a key, edit .env and restart the app. Never share that file.</p></div>
+      </div>
+    </section>
+  </main>
+</div>
+<script src="/static/app.js"></script>
+</body>
+</html>
